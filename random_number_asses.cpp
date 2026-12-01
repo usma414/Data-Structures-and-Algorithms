@@ -28,58 +28,157 @@ using namespace std;
 // }
 
 
-class randomGame{
-private: 
+// class randomGame{
+// private: 
+
+//     mt19937 generator;
+
+// public:
+
+//     void seed(int val){
+
+//         generator.seed(val);
+
+//     }
+
+//     int generateNumber(){
+
+//         uniform_int_distribution<int> dist(1 , 10);
+//         return dist(generator);
+//     }
+// };
+
+// int main(){
+
+//     randomGame game1;
+//     randomGame game2;
+
+//     // game.seed(123);
+//     // cout<< game.generateNumber();
+//     // cout<< endl;
+//     // game.seed(245);
+//     // cout<< game.generateNumber();
+//     // cout<< endl;
+//     // game.seed(123);
+//     // cout<< game.generateNumber();
+
+//     // cout<< endl;
+//     // cout<< "Second Generator: "<< endl;
+//     // game2.seed(123);
+//     // cout<< game2.generateNumber();
+//     // cout<< endl;
+//     // game2.seed(245);
+//     // cout<< game2.generateNumber();
+//     // cout<< endl;
+//     // game2.seed(123);
+//     // cout<< game2.generateNumber();
+
+//     game1.seed(123);
+//     game2.seed(123);
+
+// game1.generateNumber();
+// game1.generateNumber();
+// game1.generateNumber();
+
+// game2.generateNumber();
+
+// }
+
+class RandomNumber{
+private:
 
     mt19937 generator;
 
 public:
 
     void seed(int val){
-
         generator.seed(val);
-
     }
 
     int generateNumber(){
 
-        uniform_int_distribution<int> dist(1 , 10);
+        uniform_int_distribution<int> dist(1,10);
         return dist(generator);
+    }
+
+    vector<int> playGame(){
+
+        vector<int> moves;
+        for(int i = 0; i < 5; i++){
+            moves.push_back(generateNumber());
+        }
+        return moves;
+    }
+
+    vector<vector<int>> runGames(int k){
+
+        vector<vector<int>> results;
+
+        for(int i = 0; i < k; i++){
+            results.push_back(playGame());
+        }
+
+        return results;
     }
 };
 
+
 int main(){
 
-    randomGame game1;
-    randomGame game2;
+    RandomNumber g1;
+    RandomNumber g2;
+    RandomNumber g3;
 
-    // game.seed(123);
-    // cout<< game.generateNumber();
+    g1.seed(123);
+    g2.seed(123);
+    g3.seed(591);
+
+    // cout<< "Game 1: " << g1.generateNumber() << endl;
+    // cout<< "Game 1: " << g1.generateNumber() << endl;
+    // cout<< "Game 2: " << g2.generateNumber() << endl;
+    // cout<< "Game 1: " << g1.generateNumber() << endl;
+    // cout<< "Game 2: " << g2.generateNumber() << endl;
+
+    // for(int i = 0; i < 5; i++){
+
+    //     cout<< g1.generateNumber() << " "; 
+    // }
+
     // cout<< endl;
-    // game.seed(245);
-    // cout<< game.generateNumber();
+
+    // for(int i = 0; i < 5; i++){
+
+    //     cout << g2.generateNumber() << " ";
+    // }
+
+    // g1.playGame();
     // cout<< endl;
-    // game.seed(123);
-    // cout<< game.generateNumber();
+    // g2.playGame();
 
-    // cout<< endl;
-    // cout<< "Second Generator: "<< endl;
-    // game2.seed(123);
-    // cout<< game2.generateNumber();
-    // cout<< endl;
-    // game2.seed(245);
-    // cout<< game2.generateNumber();
-    // cout<< endl;
-    // game2.seed(123);
-    // cout<< game2.generateNumber();
+    // vector<vector<int>> results;
 
-    game1.seed(123);
-    game2.seed(123);
+    
+    // vector<int> move1 = g1.playGame();
+    // vector<int> move2 = g2.playGame();
+    // vector<int> move3 = g3.playGame();
 
-game1.generateNumber();
-game1.generateNumber();
-game1.generateNumber();
+    // results.push_back(move1);
+    // results.push_back(move2);
+    // results.push_back(move3);
+    
+    // for(int i = 0; i < 3; i++){
+    //     results.push_back(g1.playGame());
+    // }
+    
+    vector<vector<int>> results = g3.runGames(5);
 
-game2.generateNumber();
+    for(const vector<int>& game: results){
 
+        for(int move: game){
+            cout<< move << " ";
+        }
+        cout<< endl;
+    }
+
+    
 }

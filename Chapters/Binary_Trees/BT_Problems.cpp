@@ -62,8 +62,15 @@ bool isIdentical(Node* a, Node* b){
 
 bool isSubtree(Node* tree, Node* subtree){
 
-    
+    if(tree == NULL || subtree == NULL ){
+        return tree == subtree;
+    }
 
+    if(tree->data == subtree->data && isIdentical(tree, subtree)){
+        return true;
+    }
+
+    return isSubtree(tree->left, subtree )|| (tree->right, subtree);
 
 }
 
