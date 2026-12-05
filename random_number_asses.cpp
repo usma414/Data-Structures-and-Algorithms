@@ -1,88 +1,91 @@
 #include <iostream>
+#include <vector>
 #include <random>
+#include <chrono>
+#include <thread>
 using namespace std;
 
-// int main(){
+// // int main(){
 
-//     mt19937 generator1;
-//     mt19937 generator2;
+// //     mt19937 generator1;
+// //     mt19937 generator2;
 
-//     generator1.seed(123);
-//     generator2.seed(456);
+// //     generator1.seed(123);
+// //     generator2.seed(456);
 
-//     uniform_int_distribution<int> dist(1,10);
+// //     uniform_int_distribution<int> dist(1,10);
 
-//     cout<< "Seed 1: " << endl;
-//     for(int i = 0; i < 5; i++){
+// //     cout<< "Seed 1: " << endl;
+// //     for(int i = 0; i < 5; i++){
 
-//         cout<< dist(generator1)<< " ";
-//     }
+// //         cout<< dist(generator1)<< " ";
+// //     }
 
-//     cout<<endl;
-//     cout<< "Seed 2: "<< endl;
-//     for(int i = 0; i < 5; i++){
-//         cout<< dist(generator2) << " ";
-//     }
+// //     cout<<endl;
+// //     cout<< "Seed 2: "<< endl;
+// //     for(int i = 0; i < 5; i++){
+// //         cout<< dist(generator2) << " ";
+// //     }
 
-//     return 0;
-// }
+// //     return 0;
+// // }
 
 
-// class randomGame{
-// private: 
+// // class randomGame{
+// // private: 
 
-//     mt19937 generator;
+// //     mt19937 generator;
 
-// public:
+// // public:
 
-//     void seed(int val){
+// //     void seed(int val){
 
-//         generator.seed(val);
+// //         generator.seed(val);
 
-//     }
+// //     }
 
-//     int generateNumber(){
+// //     int generateNumber(){
 
-//         uniform_int_distribution<int> dist(1 , 10);
-//         return dist(generator);
-//     }
-// };
+// //         uniform_int_distribution<int> dist(1 , 10);
+// //         return dist(generator);
+// //     }
+// // };
 
-// int main(){
+// // int main(){
 
-//     randomGame game1;
-//     randomGame game2;
+// //     randomGame game1;
+// //     randomGame game2;
 
-//     // game.seed(123);
-//     // cout<< game.generateNumber();
-//     // cout<< endl;
-//     // game.seed(245);
-//     // cout<< game.generateNumber();
-//     // cout<< endl;
-//     // game.seed(123);
-//     // cout<< game.generateNumber();
+// //     // game.seed(123);
+// //     // cout<< game.generateNumber();
+// //     // cout<< endl;
+// //     // game.seed(245);
+// //     // cout<< game.generateNumber();
+// //     // cout<< endl;
+// //     // game.seed(123);
+// //     // cout<< game.generateNumber();
 
-//     // cout<< endl;
-//     // cout<< "Second Generator: "<< endl;
-//     // game2.seed(123);
-//     // cout<< game2.generateNumber();
-//     // cout<< endl;
-//     // game2.seed(245);
-//     // cout<< game2.generateNumber();
-//     // cout<< endl;
-//     // game2.seed(123);
-//     // cout<< game2.generateNumber();
+// //     // cout<< endl;
+// //     // cout<< "Second Generator: "<< endl;
+// //     // game2.seed(123);
+// //     // cout<< game2.generateNumber();
+// //     // cout<< endl;
+// //     // game2.seed(245);
+// //     // cout<< game2.generateNumber();
+// //     // cout<< endl;
+// //     // game2.seed(123);
+// //     // cout<< game2.generateNumber();
 
-//     game1.seed(123);
-//     game2.seed(123);
+// //     game1.seed(123);
+// //     game2.seed(123);
 
-// game1.generateNumber();
-// game1.generateNumber();
-// game1.generateNumber();
+// // game1.generateNumber();
+// // game1.generateNumber();
+// // game1.generateNumber();
 
-// game2.generateNumber();
+// // game2.generateNumber();
 
-// }
+// // }
 
 class RandomNumber{
 private:
@@ -122,6 +125,15 @@ public:
     }
 };
 
+void sayHello(){
+        cout << "Hello World" << endl;
+    }
+
+    void goodBye(){
+        cout << "Good Bye" << endl;
+    }
+
+
 
 int main(){
 
@@ -129,9 +141,9 @@ int main(){
     RandomNumber g2;
     RandomNumber g3;
 
-    g1.seed(123);
-    g2.seed(123);
-    g3.seed(591);
+    // g1.seed(123);
+    // g2.seed(123);
+    // g3.seed(591);
 
     // cout<< "Game 1: " << g1.generateNumber() << endl;
     // cout<< "Game 1: " << g1.generateNumber() << endl;
@@ -170,15 +182,37 @@ int main(){
     //     results.push_back(g1.playGame());
     // }
     
-    vector<vector<int>> results = g3.runGames(5);
 
-    for(const vector<int>& game: results){
+    // auto start = chrono::steady_clock::now();
 
-        for(int move: game){
-            cout<< move << " ";
-        }
-        cout<< endl;
-    }
+    // g1.seed(123);
+
+    // vector<vector<int>> results = g3.runGames(10000000);
+
+    // for(const vector<int>& game: results){
+
+    //     for(int move: game){
+    //         cout<< move << " ";
+    //     }
+    //     cout<< endl;
+    // }
+
+    // auto end = chrono::steady_clock::now();
+
+    // auto elapsed = end - start;
+
+    // double seconds = chrono::duration<double>(elapsed).count();
+
+    // cout<< seconds << " s";
+
 
     
+
+    thread t (sayHello);
+    thread t2(goodBye);
+
+    t.join();
+    t2.join();
+    
 }
+
