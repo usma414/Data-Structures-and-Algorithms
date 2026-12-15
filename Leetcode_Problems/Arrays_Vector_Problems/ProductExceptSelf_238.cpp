@@ -13,19 +13,20 @@ public:
         // vector<int> prefix(n,1);
         // vector<int> suffix(n,1);
 
-        for (int i = 1; i< n; i++) {
-            ans[i] = ans[i -1] * nums[i - 1];
-        }
+        for (int i = 1; i< n; i++) {                     //[1,2,3,4.5]
+            ans[i] = ans[i -1] * nums[i - 1];    
+        }                                                //[1,1,2,6,24]
 
         int suffix = 1;
-        for(int j = n -2; j >= 0; j--) {
-            suffix *= nums[j + 1];
+        for(int j = n - 2; j >= 0; j--) {                 //[1,2,3,4,5]
+            suffix *= nums[j + 1];                        //       |
             ans[j] *= suffix;
         }
 
         return ans;
     }
 };
+
 
 int main() {
 

@@ -183,36 +183,30 @@ int main(){
     // }
     
 
-    // auto start = chrono::steady_clock::now();
+    auto start = chrono::steady_clock::now();
 
-    // g1.seed(123);
+    g1.seed(123);
 
-    // vector<vector<int>> results = g3.runGames(10000000);
+    vector<vector<int>> results = g3.runGames(10000000);
 
-    // for(const vector<int>& game: results){
+    for(const vector<int>& game: results){
 
-    //     for(int move: game){
-    //         cout<< move << " ";
-    //     }
-    //     cout<< endl;
-    // }
+        for(int move: game){
+            cout<< move << " ";
+        }
+        cout<< endl;
+    }
 
-    // auto end = chrono::steady_clock::now();
+    auto end = chrono::steady_clock::now();
 
-    // auto elapsed = end - start;
+    auto elapsed = end - start;
 
-    // double seconds = chrono::duration<double>(elapsed).count();
+    double seconds = chrono::duration<double>(elapsed).count();
 
-    // cout<< seconds << " s";
+    cout<< seconds << " s";
 
 
-    
 
-    thread t (sayHello);
-    thread t2(goodBye);
-
-    t.join();
-    t2.join();
     
 }
 
