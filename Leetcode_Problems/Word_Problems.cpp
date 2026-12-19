@@ -1,4 +1,5 @@
 #include<iostream>
+#include<algorithm>
 #include<vector>
 #include<unordered_map>
 using namespace std;
@@ -42,8 +43,6 @@ vector<int> transactionCount(const vector<pair<int,int>>& transactions){
 
 int longestStablePeriod( const vector<int>& bandwidth, int k){
 
-
-    int right = 0;
     int left = 0;
     int sum = 0;
     int maxlength = 0;
@@ -63,6 +62,86 @@ int longestStablePeriod( const vector<int>& bandwidth, int k){
     return maxlength ;
 }
 
+
+double maximumAverage(const vector<int>& requests, int k){
+
+    int left = 0;
+    double sum = 0;
+    double avgValue = INT16_MIN;
+    int length = 0;
+
+    for(size_t right = 0; right < requests.size(); right++){
+
+        length = right - left + 1;
+        sum += requests[right];
+
+        if (length == k){
+            avgValue = sum / k;
+            avgValue = max(avgValue, sum / k);   
+        }
+
+        if(length > k){
+            sum = sum - requests[left];
+            left++;
+        }
+    }
+
+    return avgValue;
+}
+
+
+
+
+int longStablePeriod(vector<int>& bandwidth, int k){
+
+    int left = 0;
+    int maxLength = 0;
+    int sum = 0;
+
+    for(size_t right = 0; right < bandwidth.size(); right++){
+
+        sum += bandwidth[right];
+
+        while(sum > k){
+            sum = sum - bandwidth[left];
+            left++;
+        }
+
+        // maxLength = max(maxLength, right - left + 1);
+    }
+
+    return maxLength;
+
+}
+
+
+
+double maxAv(vector<int> requests, int k){
+
+    int left = 0;
+    double sum = 0;
+    double avg = INT16_MIN;
+
+    for(size_t right = 0; right < requests.size(); right++){
+
+        int length = right - left + 1;
+        sum += requests[right];
+
+        if(length == k){
+            avg = max(avg, sum / k);
+        }
+
+        if(length > k){
+            sum = sum - requests[left];
+            left++;
+        }
+    }
+
+    return avg;
+}
+
+
+
 int main(){
 
 //     vector<pair<int, int>> transactions = {
@@ -79,9 +158,15 @@ int main(){
 //     }
 
 
-    vector<int> bandwidth = {3, 2, 3, 1, 4, 2, 1};
-    int k = 5;
+    // vector<int> bandwidth = {3, 2, 3, 1, 4, 2, 1};
+    // int k = 5;
 
-    cout<< longestStablePeriod(bandwidth, k);
+    // cout<< longStablePeriod(bandwidth, k);
+
+    vector<int> requests =  {10,20,30,40,70};
+    int k = 2;
+
+    cout<< maxAv(requests, k);
 
 }
+
