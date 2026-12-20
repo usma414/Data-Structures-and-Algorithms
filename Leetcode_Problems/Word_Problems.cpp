@@ -142,6 +142,54 @@ double maxAv(vector<int> requests, int k){
 
 
 
+int longestSubstring(string s){
+
+    int maxLength = 0;
+    int left = 0;
+    unordered_map<char, int> m;
+
+    for(int right = 0; right < s.size(); right++){
+
+        char current = s[right];
+
+        if(m.find(current) != m.end() && m[current] >= left){
+            left = m[current] + 1;
+        }
+
+        m[current] = right;
+
+        int length = right - left + 1;
+
+        maxLength = max(length, maxLength);
+    }
+
+    return maxLength;
+
+}
+
+
+int longestSubstring(string str){
+
+
+    int left = 0;
+    int maxLength = INT16_MIN;
+    unordered_map<char, int> map;
+
+    for(size_t right = 0; right < str.size(); right++){
+
+        char current = s[right];
+
+        if(map.find(current) != map.end() && map[current] >= left){
+            left = map[current] + 1;
+        }
+
+        
+
+
+    }
+}
+
+
 int main(){
 
 //     vector<pair<int, int>> transactions = {
@@ -163,10 +211,14 @@ int main(){
 
     // cout<< longStablePeriod(bandwidth, k);
 
-    vector<int> requests =  {10,20,30,40,70};
-    int k = 2;
+    // vector<int> requests =  {10,20,30,40,70};
+    // int k = 2;
 
-    cout<< maxAv(requests, k);
+    // cout<< maxAv(requests, k);
+
+    string s = "acbabc";
+
+    cout << longestSubstring(s);
 
 }
 
