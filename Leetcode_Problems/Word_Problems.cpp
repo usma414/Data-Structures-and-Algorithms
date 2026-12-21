@@ -56,7 +56,8 @@ int longestStablePeriod( const vector<int>& bandwidth, int k){
             left++;  
         }
 
-        maxlength = max(maxlength, right - left + 1);
+        int length = right - left + 1;
+        maxlength = max(maxlength, length);
     }
 
     return maxlength ;
@@ -177,16 +178,20 @@ int longestSubstring(string str){
 
     for(size_t right = 0; right < str.size(); right++){
 
-        char current = s[right];
+        char current = str[right];
 
         if(map.find(current) != map.end() && map[current] >= left){
             left = map[current] + 1;
         }
 
-        
+        map[current] = right;
 
+        int length = right - left + 1;
 
+        maxLength = max(maxLength, length);
     }
+
+    return maxLength;
 }
 
 
@@ -216,9 +221,9 @@ int main(){
 
     // cout<< maxAv(requests, k);
 
-    string s = "acbabc";
+    // string s = "acbabc";
 
-    cout << longestSubstring(s);
+    // cout << longestSubstring(s);
 
 }
 
