@@ -4,103 +4,211 @@
 #include<unordered_map>
 using namespace std;
 
-vector<int> transactionCount(const vector<pair<int,int>>& transactions){
 
-    vector<int> ans;
-    int count = 0;
-    unordered_map<int, unordered_map<int, int>> m;
+// SLIDING WINDOW
 
-    if(transactions.empty()){
-        return {};
-    }
+// vector<int> transactionCount(const vector<pair<int,int>>& transactions){
 
-    for(size_t i = 0; i < transactions.size(); i++){
+//     vector<int> ans;
+//     int count = 0;
+//     unordered_map<int, unordered_map<int, int>> m;
 
-        int cusID = transactions[i].first;
-        int amount = transactions[i].second;
+//     if(transactions.empty()){
+//         return {};
+//     }
 
-        m[transactions[i].first][transactions[i].second]++;
-    }
+//     for(size_t i = 0; i < transactions.size(); i++){
 
-    for(auto it = m.begin(); it != m.end(); it++){
+//         int cusID = transactions[i].first;
+//         int amount = transactions[i].second;
 
-        for(auto xit = it->second.begin(); xit != it->second.end(); xit++){
+//         m[transactions[i].first][transactions[i].second]++;
+//     }
 
-            if(xit->second >= 2){
-                ans.push_back(it->first);
-                break;
-            }
-        }
-    }
+//     for(auto it = m.begin(); it != m.end(); it++){
 
-    return ans;
+//         for(auto xit = it->second.begin(); xit != it->second.end(); xit++){
 
-};
+//             if(xit->second >= 2){
+//                 ans.push_back(it->first);
+//                 break;
+//             }
+//         }
+//     }
+
+//     return ans;
+
+// };
 
 
 
 
 
-int longestStablePeriod( const vector<int>& bandwidth, int k){
+// int longestStablePeriod( const vector<int>& bandwidth, int k){
+
+//     int left = 0;
+//     int sum = 0;
+//     int maxlength = 0;
+
+//     for(int right = 0; right < bandwidth.size(); right++){
+
+//         sum += bandwidth[right];
+
+//         while(sum > k){
+//             sum = sum - bandwidth[left];
+//             left++;  
+//         }
+
+//         int length = right - left + 1;
+//         maxlength = max(maxlength, length);
+//     }
+
+//     return maxlength ;
+// }
+
+
+// double maximumAverage(const vector<int>& requests, int k){
+
+//     int left = 0;
+//     double sum = 0;
+//     double avgValue = INT16_MIN;
+//     int length = 0;
+
+//     for(size_t right = 0; right < requests.size(); right++){
+
+//         length = right - left + 1;
+//         sum += requests[right];
+
+//         if (length == k){
+//             avgValue = sum / k;
+//             avgValue = max(avgValue, sum / k);   
+//         }
+
+//         if(length > k){
+//             sum = sum - requests[left];
+//             left++;
+//         }
+//     }
+
+//     return avgValue;
+// }
+
+
+
+
+// int longStablePeriod(vector<int>& bandwidth, int k){
+
+//     int left = 0;
+//     int maxLength = 0;
+//     int sum = 0;
+
+//     for(size_t right = 0; right < bandwidth.size(); right++){
+
+//         sum += bandwidth[right];
+
+//         while(sum > k){
+//             sum = sum - bandwidth[left];
+//             left++;
+//         }
+
+//         // maxLength = max(maxLength, right - left + 1);
+//     }
+
+//     return maxLength;
+
+// }
+
+
+
+// double maxAv(vector<int> requests, int k){
+
+//     int left = 0;
+//     double sum = 0;
+//     double avg = INT16_MIN;
+
+//     for(size_t right = 0; right < requests.size(); right++){
+
+//         int length = right - left + 1;
+//         sum += requests[right];
+
+//         if(length == k){
+//             avg = max(avg, sum / k);
+//         }
+
+//         if(length > k){
+//             sum = sum - requests[left];
+//             left++;
+//         }
+//     }
+
+//     return avg;
+// }
+
+
+
+// int longestSubstring(string s){
+
+//     int maxLength = 0;
+//     int left = 0;
+//     unordered_map<char, int> m;
+
+//     for(int right = 0; right < s.size(); right++){
+
+//         char current = s[right];
+
+//         if(m.find(current) != m.end() && m[current] >= left){
+//             left = m[current] + 1;
+//         }
+
+//         m[current] = right;
+
+//         int length = right - left + 1;
+
+//         maxLength = max(length, maxLength);
+//     }
+
+//     return maxLength;
+
+// }
+
+
+// int longestSubstring(string str){
+
+
+//     int left = 0;
+//     int maxLength = INT16_MIN;
+//     unordered_map<char, int> map;
+
+//     for(size_t right = 0; right < str.size(); right++){
+
+//         char current = str[right];
+
+//         if(map.find(current) != map.end() && map[current] >= left){
+//             left = map[current] + 1;
+//         }
+
+//         map[current] = right;
+
+//         int length = right - left + 1;
+
+//         maxLength = max(maxLength, length);
+//     }
+
+//     return maxLength;
+// }
+
+// -----------------------------------------------------------------------//
+
+
+int long_stable_period(vector<int> & bandwidth, int k){
 
     int left = 0;
-    int sum = 0;
     int maxlength = 0;
+    int sum = 0;
 
     for(int right = 0; right < bandwidth.size(); right++){
 
-        sum += bandwidth[right];
-
-        while(sum > k){
-            sum = sum - bandwidth[left];
-            left++;  
-        }
-
         int length = right - left + 1;
-        maxlength = max(maxlength, length);
-    }
-
-    return maxlength ;
-}
-
-
-double maximumAverage(const vector<int>& requests, int k){
-
-    int left = 0;
-    double sum = 0;
-    double avgValue = INT16_MIN;
-    int length = 0;
-
-    for(size_t right = 0; right < requests.size(); right++){
-
-        length = right - left + 1;
-        sum += requests[right];
-
-        if (length == k){
-            avgValue = sum / k;
-            avgValue = max(avgValue, sum / k);   
-        }
-
-        if(length > k){
-            sum = sum - requests[left];
-            left++;
-        }
-    }
-
-    return avgValue;
-}
-
-
-
-
-int longStablePeriod(vector<int>& bandwidth, int k){
-
-    int left = 0;
-    int maxLength = 0;
-    int sum = 0;
-
-    for(size_t right = 0; right < bandwidth.size(); right++){
-
         sum += bandwidth[right];
 
         while(sum > k){
@@ -108,91 +216,126 @@ int longStablePeriod(vector<int>& bandwidth, int k){
             left++;
         }
 
-        // maxLength = max(maxLength, right - left + 1);
+        
+        maxlength = max(length, maxlength);
     }
 
-    return maxLength;
+    return maxlength;
 
 }
 
-
-
-double maxAv(vector<int> requests, int k){
+double findingAverage(vector<int> & scores, int k){
 
     int left = 0;
     double sum = 0;
-    double avg = INT16_MIN;
+    double maxAvg = 0;
 
-    for(size_t right = 0; right < requests.size(); right++){
+    for(int right = 0; right < scores.size(); right++){
+
+        sum += scores[right];
 
         int length = right - left + 1;
-        sum += requests[right];
 
         if(length == k){
-            avg = max(avg, sum / k);
+            maxAvg = max(maxAvg, sum / k);
         }
 
         if(length > k){
-            sum = sum - requests[left];
-            left++;
+            sum = sum - scores[left];
         }
+
     }
 
-    return avg;
+    return maxAvg;
 }
-
 
 
 int longestSubstring(string s){
 
-    int maxLength = 0;
+    int maxlength = 0;
     int left = 0;
     unordered_map<char, int> m;
 
     for(int right = 0; right < s.size(); right++){
 
-        char current = s[right];
+        char curr = s[right];
 
-        if(m.find(current) != m.end() && m[current] >= left){
-            left = m[current] + 1;
+        if(m.find(curr) != m.end() && m[curr] >= left){
+            left = m[curr] + 1;
         }
 
-        m[current] = right;
+        m[curr] = right;
 
         int length = right - left + 1;
-
-        maxLength = max(length, maxLength);
+        maxlength = max(maxlength, length);
     }
-
-    return maxLength;
-
+    return maxlength;
 }
 
 
-int longestSubstring(string str){
 
 
+
+
+int minimumSubarray(vector<int>& packets, int target){
+
+    int minlength = INT16_MAX;
     int left = 0;
-    int maxLength = INT16_MIN;
-    unordered_map<char, int> map;
+    int sum = 0;
 
-    for(size_t right = 0; right < str.size(); right++){
+    for(int right = 0; right < packets.size(); right++){ //{2, 3, 1, 2, 4, 3};
 
-        char current = str[right];
+        sum += packets[right];
 
-        if(map.find(current) != map.end() && map[current] >= left){
-            left = map[current] + 1;
+        while(sum >= target){
+            int length = right - left + 1;
+            minlength = min(length, minlength);
+            sum = sum - packets[left];
+            left++;
         }
 
-        map[current] = right;
-
-        int length = right - left + 1;
-
-        maxLength = max(maxLength, length);
     }
 
-    return maxLength;
+    if (minlength == INT16_MAX){
+        return 0;
+    } 
+    
+    return minlength; 
 }
+
+
+int characterReplacement(const string& s, int k) {
+
+    int maxlength = 0;
+    int left = 0;
+    unordered_map<char, int> m;
+    int length = 0;
+    int maxfreq = 0;
+    
+
+    for(int right = 0; right < s.size(); right++) {
+
+        char curr = s[right];
+
+        m[curr]++;
+
+        maxfreq = max(maxfreq, m[curr]);
+        length = right - left + 1;
+        int replacems = length - maxfreq;
+
+        while (k < replacems){
+            m[s[left]]--;
+            left++;
+        }
+
+        length = right - left + 1;
+        maxlength = max(length, maxlength);
+
+    }
+
+return maxlength;
+}
+
 
 
 int main(){
@@ -225,5 +368,30 @@ int main(){
 
     // cout << longestSubstring(s);
 
+    // vector<int> bandwidth = {3,2,1,2,1,1,4};
+    // int k = 7;
+
+    // cout << long_stable_period(bandwidth, k);
+
+    // vector<int> scores = {35,67,101,24,56,72,47};
+    // int k = 3;
+
+    // cout << findingAverage(scores, k);
+
+    // string s = "abcdefabc";
+    // cout<< longestSubstring(s);
+
+    // vector<int> packets = {1,1,1,1,1};
+    // int target = 7;
+
+    // cout<< minimumSubarray(packets, target);
+
+  
+    string s = "AAABAACADA";
+    int k = 1;
+
+    cout << characterReplacement(s, k);
 }
+
+
 
