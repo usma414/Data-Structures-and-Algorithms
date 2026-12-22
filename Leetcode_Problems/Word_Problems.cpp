@@ -320,15 +320,13 @@ int characterReplacement(const string& s, int k) {
         m[curr]++;
 
         maxfreq = max(maxfreq, m[curr]);
-        length = right - left + 1;
-        int replacems = length - maxfreq;
-
-        while (k < replacems){
+        
+        while ((right - left + 1) - maxfreq > k){
             m[s[left]]--;
             left++;
         }
 
-        length = right - left + 1;
+        int length = right - left + 1;
         maxlength = max(length, maxlength);
 
     }
@@ -387,7 +385,7 @@ int main(){
     // cout<< minimumSubarray(packets, target);
 
   
-    string s = "AAABAACADA";
+    string s = "ABABAACADA";
     int k = 1;
 
     cout << characterReplacement(s, k);
