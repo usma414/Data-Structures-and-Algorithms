@@ -2,6 +2,7 @@
 #include<algorithm>
 #include<vector>
 #include<unordered_map>
+#include<unordered_set>
 using namespace std;
 
 
@@ -335,6 +336,85 @@ return maxlength;
 }
 
 
+int countTargetPeriods(vector<int>& changes, int target){
+
+    unordered_map<long long, int> mp;
+    
+    long long count = 0;
+    long long prefixSum = 0;
+
+    mp[0] = 1;
+
+    for(int right = 0; right < changes.size(); right++){
+
+        prefixSum += changes[right];
+
+        if(mp.find(prefixSum - target) != mp.end()){
+            count += mp[prefixSum - target];
+        }   
+
+        mp[prefixSum]++;
+    }
+
+    return count;  
+}
+
+
+
+int countTargets(vector<int>& arr, int target){
+
+    unordered_map<long long , int> m;
+    long long prefixSum = 0;
+    long long count = 0;
+    m[0] = 1;
+
+    for(int i = 0; i < arr.size(); i++){
+
+        prefixSum += arr[i];
+
+        int diff = prefixSum - target;
+
+        if(m.find(diff) != m.end()){
+            count += m[diff];
+        }
+
+        m[prefixSum]++;
+
+    }
+    return count;
+
+}
+
+
+
+int longestConsecutive(vector<int> & arr){
+
+    unordered_set<int> s(arr.begin(), arr.end());
+
+    int maxlength = 0;
+    
+
+    for(int x : s){
+
+        int count = 1;
+        long long next = x + 1;
+        
+            if(s.find(x - 1) == s.end()){
+
+                while(s.find(next) != s.end()) {
+                    count++;
+
+                    next++;
+                }
+                maxlength = max(maxlength, count);
+            }
+        
+    }
+    return maxlength;
+
+}
+
+
 
 int main(){
 
@@ -385,10 +465,16 @@ int main(){
     // cout<< minimumSubarray(packets, target);
 
   
-    string s = "ABABAACADA";
-    int k = 1;
+    // string s = "ABABAACADA";
+    // int k = 1;
 
-    cout << characterReplacement(s, k);
+    // cout << characterReplacement(s, k);
+
+    // vector<int> changes = {1,-1,1,1,1,1};
+    // cout << countTargets(changes, 3);
+
+    vector<int> nums = {1, 2, 3, 4, 5, 100, 101, 102};
+    cout<< longestConsecutive(nums);
 }
 
 
