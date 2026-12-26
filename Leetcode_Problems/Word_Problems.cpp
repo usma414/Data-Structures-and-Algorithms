@@ -275,9 +275,6 @@ int longestSubstring(string s){
 
 
 
-
-
-
 int minimumSubarray(vector<int>& packets, int target){
 
     int minlength = INT16_MAX;
@@ -310,9 +307,7 @@ int characterReplacement(const string& s, int k) {
     int maxlength = 0;
     int left = 0;
     unordered_map<char, int> m;
-    int length = 0;
     int maxfreq = 0;
-    
 
     for(int right = 0; right < s.size(); right++) {
 
@@ -336,7 +331,7 @@ return maxlength;
 }
 
 
-int countTargetPeriods(vector<int>& changes, int target){
+int countTargetPeriods(vector<int>& changes, int target) {
 
     unordered_map<long long, int> mp;
     
@@ -361,31 +356,6 @@ int countTargetPeriods(vector<int>& changes, int target){
 
 
 
-int countTargets(vector<int>& arr, int target){
-
-    unordered_map<long long , int> m;
-    long long prefixSum = 0;
-    long long count = 0;
-    m[0] = 1;
-
-    for(int i = 0; i < arr.size(); i++){
-
-        prefixSum += arr[i];
-
-        int diff = prefixSum - target;
-
-        if(m.find(diff) != m.end()){
-            count += m[diff];
-        }
-
-        m[prefixSum]++;
-
-    }
-    return count;
-
-}
-
-
 
 int longestConsecutive(vector<int> & arr){
 
@@ -399,11 +369,11 @@ int longestConsecutive(vector<int> & arr){
         int count = 1;
         long long next = x + 1;
         
-            if(s.find(x - 1) == s.end()){
+            if(s.find(x - 1) == s.end()){         //No x - 1 means x is the smallest
 
                 while(s.find(next) != s.end()) {
-                    count++;
 
+                    count++;
                     next++;
                 }
                 maxlength = max(maxlength, count);
@@ -415,6 +385,69 @@ int longestConsecutive(vector<int> & arr){
 }
 
 
+
+int longestContiguousSubarray(vector<int>& records, int target){
+
+
+    long long prefixSum = 0;
+    unordered_map<long long, int> m;
+    int count = 0;
+
+    m[0] = 1;
+
+    for(int right = 0; right < records.size(); right++){
+
+        prefixSum += records[right];
+
+        if(m.find(prefixSum - target) != m.end()) {
+            count += m[prefixSum - target];
+        }
+        m[prefixSum]++;
+    }
+
+    return count;
+}
+
+long long countBalancedPeriods(const vector<int>& changes){
+
+    unordered_map<long long, int> m;
+    long long prefixSum = 0;
+    long long count = 0;
+    m[0] = 1;
+
+    for(int right = 0; right < changes.size(); right++){
+
+        if(changes[right] > 0){
+            prefixSum++;
+        } else if(changes[right] < 0){
+            prefixSum--;
+        }
+
+        if(m.find(prefixSum) != m.end()){
+            count += m[prefixSum];
+        }
+
+        m[prefixSum]++;
+    }
+    return count;
+}
+
+int maxProfit(vector<int>& prices){
+
+    int bestBuy = prices[0];
+    int profit = 0;
+
+    for(int i = 1; i < prices.size(); i++){
+
+        if(prices[i] > bestBuy){
+            profit = max(prices[i] - bestBuy, profit);
+        }
+        
+        bestBuy = min(bestBuy, prices[i]);
+    }
+
+    return profit;
+}
 
 int main(){
 
@@ -473,8 +506,19 @@ int main(){
     // vector<int> changes = {1,-1,1,1,1,1};
     // cout << countTargets(changes, 3);
 
-    vector<int> nums = {1, 2, 3, 4, 5, 100, 101, 102};
-    cout<< longestConsecutive(nums);
+    // vector<int> nums = {1, 2, 3, 4, 5, 100, 101, 102};
+    // cout<< longestConsecutive(nums);
+
+//     vector<int> changes = {2, 3, 2, 1, 2, 1};
+//     int target = 3;
+
+//     cout << longestContiguousSubarray(changes, target);
+
+        // vector<int> arr = {1, 0, -1, 1};
+        // cout << countBalancedPeriods(arr);
+
+        vector<int> prices = {7, 1, 5, 3, 6, 4};
+        cout<< maxProfit(prices);
 }
 
 
