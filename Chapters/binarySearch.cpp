@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include<algorithm>
+#include <cmath>
 using namespace std;
 
 class Solution{
@@ -401,13 +402,13 @@ public:
 
             int mid = st + (end - st) / 2;
 
-            if(nums[st] < nums[mid]){
+            if(nums[mid] < nums[end]){
 
-                st = mid + 1;
+                end = mid;
 
             } else {
 
-                end = mid;
+                st = mid + 1;
             }
         }
 
@@ -448,14 +449,102 @@ public:
 
             int mid = st + (end - st)/2;
 
-            if(nums[st] < nums[mid]){
-                st = mid + 1;
-            } else {
+            if(nums[mid] < nums[end]){
                 end = mid;
+            } else {
+                st = mid + 1;
             }
         }
         return nums[st];
     }
+
+
+    bool MatrixBinarySearch(vector<vector<int>>& matrix, int target){
+
+        int rows = matrix.size();
+        int colms = matrix[0].size();
+
+        int st = 0;
+        int end = rows * colms -1;
+
+        while(st <= end){
+
+            int mid = st + (end - st) / 2;
+
+            int value = matrix[mid / colms][mid % colms];
+
+            if(value == target){
+                return true;
+            } else if (target < value){
+                end = mid - 1;
+            } else {
+                st = mid + 1;
+            }
+        }
+
+        return false;
+
+    }
+
+
+    int minEatingSpeed(vector<int>& piles, int h) {
+        
+        int st = 1;
+        int end = *max_element(piles.begin(), piles.end());
+        
+                                                        //[1,3,4,2]
+        while(st <= end){
+
+            int k = st + (end - st) / 2;   //1
+            long long totalHours = 0;
+
+            for(int i = 0; i < piles.size(); i++){
+
+                int hr = (piles[i] + k - 1 )/ k;        //  + 1 - 1 / 1 == 4;
+                totalHours += hr;                       //  tthrs = 9;
+                
+            }
+
+            if(totalHours <= h){
+                end = k - 1;
+            } else {
+                st = k + 1;
+            }
+
+        }
+        return st;
+    }
+
+
+
+    int minimumProcessingSpeed(const vector<int>& batches, int h){
+
+        int st = 1;
+        int end = *max_element(batches.begin(), batches.end());
+
+        while(st <= end){
+
+            int k = st + (end - st) / 2;
+            long long totalhrs = 0;
+
+            for(int i = 0; i < batches.size(); i++){
+
+                int hr = (batches[i] + k - 1) / k;
+                totalhrs += hr;
+            }
+
+            if(totalhrs <= h){
+                end = k - 1;
+            } else {
+                st = k + 1;
+            }
+        }
+
+        return st;
+
+    }
+
+
 };
 
 
@@ -493,12 +582,25 @@ int main(){
 
     // cout<< obj.lstOccur(arr, 2);
 
-    vector<int> rotatedArr = {2,3,4,5,6,7,1};
+    // vector<int> nums= {3,4,5,6,1,2};
     // // cout << obj.rotatedSearch(rotatedArr);
-    cout << obj.minRotate(rotatedArr);
+    // cout << obj.minRotate(nums);
 
     // vector<int> mountainArr = {1,2,3,4,5,6,5,4,3,2,1};
     // cout << obj.pkMnt(mountainArr);
+
+    // vector<vector<int>> matrix = {{1,2,4,8},{10,11,12,13},{14,20,30,40}};
+
+    // vector<int> piles = {25,10,23,4};
+
+    // cout << obj.minEatingSpeed(piles, 4);
+
+    vector<int> batches = {8, 5, 12, 7};
+
+    cout<< obj.minimumProcessingSpeed(batches, 10);
+    
+    
+    
 }
 
 
