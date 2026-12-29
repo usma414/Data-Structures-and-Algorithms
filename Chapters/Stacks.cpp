@@ -389,8 +389,6 @@ public:
 
 
 
-
-
 class MinStack{
 
 private:
@@ -433,6 +431,123 @@ public:
         }
     }
 };
+
+
+
+
+// ------------------------------------------------------------------------------------
+
+
+void printStack(stack<int> s){
+
+    while(!s.empty()){
+        cout<< s.top() << " ";
+        s.pop();
+    }
+}
+
+int bottomOfStack(stack<int> s){
+
+    if(s.empty()){
+        return -1111;
+    }
+
+    if(s.size() == 1){
+        return s.top();
+    }
+
+    int x = s.top();
+    s.pop();
+
+    int result = bottomOfStack(s);
+
+    s.push(x);
+
+    return result;
+}
+
+
+void deleteBottom(stack<int> &s){
+
+    if(s.empty()){
+        return;
+    }
+
+    if(s.size() == 1){
+        s.pop();
+        return;
+    }
+
+    int x = s.top();
+    s.pop();
+
+    deleteBottom(s);
+
+    s.push(x);
+
+
+}
+
+
+
+void bottomInsertion(stack<int> &s, int y){
+
+    if(s.empty()){
+        s.push(y);
+        return;
+    }
+
+    int x = s.top();
+    s.pop();
+
+    bottomInsertion(s, y);
+
+    s.push(x);
+}
+
+void reverseStack(stack<int> &s){
+
+    if(s.empty()){
+        return;
+    }
+
+    int x = s.top();
+    s.pop();
+
+    reverseStack(s);
+
+    bottomInsertion(s, x);
+}
+
+
+bool validParentheses(string s) {
+
+        stack<char> st;
+    
+        for(char ch: s) {
+
+            if(ch == '(' || ch == '[' || ch == '{'){
+                st.push(ch);
+
+            } else{
+             
+                if((!st.empty()) && ((ch == ')' && st.top() == '(')  || (ch == '}' && st.top() == '{') || (ch == ']' && st.top() == '['))){
+                    st.pop();
+                } else {
+                    return false;
+                }
+            }
+            
+        }
+        return st.empty();
+    }
+
+
+
+
+    int carFleet(int target, vector<int>& position, vector<int>& speed) {
+        
+    }
 
 
 int main() {
@@ -480,6 +595,21 @@ int main() {
 
     // cout << m.getMin() << endl;
 
+    stack<int> s;
+    s.push(0);
+    s.push(1);
+    s.push(2);
+    s.push(3);
+    s.push(4);
+    s.push(5);
+
+    // printStack(s);
+    cout<< bottomOfStack(s);
+    deleteBottom(s);
+    bottomInsertion(s, 9);
+    reverseStack(s);
+    cout << endl;
+    printStack(s);
 
     
 
