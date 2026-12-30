@@ -256,6 +256,30 @@ public:
     }
 
 
+    vector<int> dailyTemperatures(vector<int>& temp){
+
+        vector<int> ans(temp.size());
+        stack<int> s;
+
+        for(int i = temp.size() -1; i >= 0; i--){
+
+            while(s.size() > 0 && temp[s.top()] <= temp[i]){
+                s.pop();
+            }
+
+            if(s.empty()){
+                ans[i] = 0;
+            } else {
+                ans[i] = s.top() - i;
+            }
+
+            s.push(i);
+
+        }
+
+        return ans;
+    }
+
     int largestHistogramRectangle(vector<int>& heights){
 
         int n = heights.size();
@@ -313,33 +337,94 @@ public:
 
 
 
+
+    int histogram(vector<int> heights){
+
+        vector<int> left(heights.size());
+        vector<int> right(heights.size());
+        int n = heights.size();
+        stack<int> s;
+
+        for(int i = 0; i < n; i++){
+
+            while(s.size() > 0 && heights[s.top()] >= heights[i]){
+                s.pop();
+            }
+
+            if(s.empty()){
+                left[i] = -1;
+            } else {
+                left[i] = s.top();
+            }
+            s.push(i);
+        }
+
+        while(!s.empty()){
+            s.pop();
+        }
+
+        for(int i = n - 1; i >= 0; i--){
+
+            while(s.size() > 0 && heights[s.top()] >= heights[i]){
+                s.pop();
+            }
+
+            if(s.empty()){
+                right[i] = n;
+            } else {
+                right[i] = s.top();
+            }
+
+            s.push(i);
+        }
+
+
+        int maxArea = 0;
+        for(int i = 0; i < n; i++){
+            int width = right[i] - left[i] - 1;
+            int area = heights[i] * width;
+            maxArea = max(maxArea, area);
+        }
+
+        return maxArea;
+    }
+
+
+
 };
 
 int main(){
 
     lCprcStacks ls;
 
-    vector<int> nums = {2,4,3,7,1};
+    // vector<int> nums = {2,4,3,7,1};
 
-    vector<int> ans = ls.previousNextElement(nums);
-    vector<int> nextans = ls.nextGreaterElement(nums);
+    // vector<int> ans = ls.previousNextElement(nums);
+    // // vector<int> nextans = ls.nextGreaterElement(nums);
 
-    for(int val: ans){
-        cout<< val << " ";
-    }
+    // for(int val: ans){
+    //     cout<< val << " ";
+    // }
 
-    cout<< endl;
+    // cout<< endl;
 
-    for(int val: nextans){
-        cout<< val << " ";
-    }
+    // for(int val: nextans){
+    //     cout<< val << " ";
+    // }
 
-    cout<< endl;
+    // cout<< endl;
     
-    vector<int> heights = {1,2,3,2,5};
+    vector<int> heights = {7,1,7,2,2,4};
 
-    cout<<"Max histogram rectangle: "<< ls.largestHistogramRectangle(heights);
+    // cout<<"Max histogram rectangle: "<< ls.largestHistogramRectangle(heights);
+    cout<<"Max histogram rectangle: "<< ls.histogram(heights);
+
+    // vector<int> temp = {30,38,30,36,35,40,28};
+    // vector<int> ans = ls.dailyTemperatures(temp);
+
+    // for(int val : ans){
+    //     cout << val << " ";
+    // }
 }
-
 
 
