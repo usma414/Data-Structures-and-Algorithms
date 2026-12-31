@@ -281,31 +281,20 @@ public:
         s.push(x);
     }
 
-    int evaluatePostFix(string exp){
+    int evaluatePostFix(vector<string> exp){
 
         stack<int> s;
 
         for(int i = 0; i < exp.size(); i++) {
 
-            if (exp[i] == ' '){
-                continue;
-            }
+            if(exp[i] != "+" && exp[i] != "-" && exp[i] != "*" && exp[i] != "/") {
 
-            if(isdigit(exp[i])) {
-
-                int num = 0;
-                while(i < exp.size() && isdigit(exp[i])) {
-
-                    num = num * 10 + (exp[i] - '0');
-                    i++;
-                }
-
+                int num = stoi(exp[i]);
                 s.push(num);
-                i--;
             }
             
 
-            if(exp[i] == '+') {
+            if(exp[i] == "+") {
                 int a = s.top();
                 s.pop();
                 int b = s.top();
@@ -315,7 +304,7 @@ public:
                 s.push(sum);
             }
 
-            if(exp[i] == '-') {
+            if(exp[i] == "-") {
                 int a = s.top();
                 s.pop();
                 int b = s.top();
@@ -325,7 +314,7 @@ public:
                 s.push(sub);
             }
 
-            if(exp[i] == '*') {
+            if(exp[i] == "*") {
                 int a = s.top();
                 s.pop();
                 int b = s.top();
@@ -335,7 +324,7 @@ public:
                 s.push(prod);
             }
 
-            if(exp[i] == '/'){
+            if(exp[i] == "/"){
                 int a = s.top();
                 s.pop();
                 int b = s.top();
